@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Report: Student Leave Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            background-color: #e5e7eb;
+            counter-reset: page;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Georgia', serif;
+            font-weight: 700;
+        }
+        h1 { font-size: 2.25rem; }
+        h2 { font-size: 1.75rem; border-bottom: 1px solid #ccc; padding-bottom: 0.25rem; margin-top: 1.5em; }
+        h3 { font-size: 1.5rem; margin-top: 1.5em; }
+        h4 { font-size: 1.25rem; margin-top: 1.25em; }
+        p { margin-bottom: 1em; text-align: justify; }
+        ul, ol { list-style-position: inside; margin-bottom: 1em; }
+        ul { list-style-type: disc; padding-left: 1.5rem; }
+        ol { list-style-type: decimal; padding-left: 1.5rem; }
+        pre { background-color: #f3f4f6; padding: 1rem; border-radius: 0.5rem; white-space: pre-wrap; word-wrap: break-word; font-family: 'Courier New', Courier, monospace; font-size: 0.875rem; }
+        code { font-family: 'Courier New', Courier, monospace; }
+        .report-container { max-width: 8.5in; margin: 2rem auto; background: white; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        .page { padding: 1in; min-height: 11.69in; page-break-after: always; display: flex; flex-direction: column; position: relative; }
+        .page:last-child { page-break-after: avoid; }
+        .centered-page { justify-content: center; align-items: center; text-align: center; }
+        .page-footer { position: absolute; bottom: 0.5in; left: 0; right: 0; text-align: center; font-size: 0.9rem; color: #666; }
+        .page-footer::after { counter-increment: page; content: "Page " counter(page); }
+        .cover-page .page-footer::after, .toc .page-footer::after { content: ''; }
+        .signature-section { margin-top: 3rem; display: flex; justify-content: space-between; width: 100%; }
+        .signature-block { text-align: center; width: 45%; }
+        .toc a { text-decoration: none; color: #333; }
+        .toc-entry { display: flex; justify-content: space-between; }
+        .toc-entry span:first-child { padding-right: 0.5rem; }
+        .toc-entry .dots { border-bottom: 1px dotted #999; flex-grow: 1; }
+        .diagram-container { display: flex; flex-direction: column; justify-content: center; align-items: center; background-color: #f9fafb; padding: 1.5rem; border-radius: 8px; border: 1px solid #e5e7eb; margin: 1rem 0; }
+        .screenshot { border: 1px solid #ccc; margin-top: 1rem; width: 100%; }
+
+        @media print {
+            body { background-color: white; }
+            .report-container { box-shadow: none; margin: 0; }
+            .page { padding: 1in; margin: 0; border: none; }
+            .screenshot { max-width: 100%; height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="report-container">
+
+        <div class="page centered-page cover-page">
+            <h1 class="text-4xl font-bold border-none">STUDENT LEAVE MANAGEMENT SYSTEM</h1>
+            <p class="mt-4 text-lg">A Report of Mini Project work submitted in partial fulfillment of the requirements for the Degree of</p>
+            <h2 class="text-3xl mt-4 border-none">BACHELOR OF COMPUTER APPLICATIONS</h2>
+            <div class="my-8">
+                <h3 class="text-2xl">Submitted By:</h3>
+                <p class="text-xl mt-4">Alwin Denny (Reg. No: 230021078747)</p>
+                <p class="text-xl">Alwin Jojy (Reg. No: 230021078748)</p>
+                <p class="text-xl">Albert Jose (Reg. No: 230021078743)</p>
+            </div>
+            <div>
+                <h3 class="text-2xl">Under the guidance of:</h3>
+                <p class="text-xl mt-4">Mrs. Rekha Claris Joseph, MCA</p>
+                <p class="text-lg">(Assistant Professor, Department of Computer Science)</p>
+            </div>
+            <div class="flex-grow"></div>
+            <div>
+                <p class="text-2xl font-bold">MAR AUGUSTHINOSE COLLEGE, RAMAPURAM</p>
+                <p class="text-lg">(Affiliated to Mahatma Gandhi University)</p>
+                <p class="text-lg">Ramapuram - 686576</p>
+                <p class="text-lg mt-4">2023-2026</p>
+            </div>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h2 class="text-center border-none">CERTIFICATE</h2>
+            <p class="mt-12 text-lg leading-loose">
+                This is to certify that this Project work entitled <strong>"STUDENT LEAVE MANAGEMENT SYSTEM"</strong> is a bonafide report of the mini project done by <strong>ALWIN DENNY (Reg No: 230021078747)</strong>, <strong>ALWIN JOJY (Reg No: 230021078748)</strong> and <strong>ALBERT JOSE (Reg No: 230021078743)</strong> during the academic year 2024-2025 for the partial fulfillment for the award of the Degree of Bachelor of Computer Applications from Mahatma Gandhi University, Kottayam.
+            </p>
+            <div class="signature-section mt-24">
+                <div class="signature-block"><p class="mt-12">_________________________</p><p><strong>Mr. Prakash Joseph, MCA</strong></p><p>Head of the Department</p></div>
+                <div class="signature-block"><p class="mt-12">_________________________</p><p><strong>Mrs. Rekha Claris Joseph, MCA</strong></p><p>Project Guide</p></div>
+            </div>
+            <p class="mt-12">Viva-voice Examination conducted on ________________ at Mar Augusthinose College, Ramapuram.</p>
+             <div class="signature-section">
+                <div class="signature-block"><p class="mt-12">_________________________</p><p>Internal Examiner</p></div>
+                <div class="signature-block"><p class="mt-12">_________________________</p><p>External Examiner</p></div>
+            </div>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h2 class="text-center border-none">DECLARATION</h2>
+            <p class="mt-12 text-lg leading-loose">
+                We, <strong>Alwin Denny</strong>, <strong>Alwin Jojy</strong>, and <strong>Albert Jose</strong>, hereby declare that the project work entitled <strong>"STUDENT LEAVE MANAGEMENT SYSTEM"</strong> is a record of a bonafide project carried out by us under the supervision and guidance of Mrs. REKHA CLARIS JOSEPH, MCA, Assistant Professor, Department of Computer Science, Mar Augusthinose College, Ramapuram. We also declare that it has not been previously submitted for the award of any Degree, Diploma or similar titles by any University or similar other institutions.
+            </p>
+            <div class="mt-24 text-right">
+                <p class="mt-8">_________________________</p><p>Alwin Denny</p>
+                <p class="mt-8">_________________________</p><p>Alwin Jojy</p>
+                <p class="mt-8">_________________________</p><p>Albert Jose</p>
+            </div>
+            <div class="mt-16">
+                <p><strong>Place:</strong> Ramapuram</p>
+                <p><strong>Date:</strong></p>
+            </div>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h2 class="text-center border-none">ACKNOWLEDGEMENT</h2>
+            <p class="mt-12">Firstly, We thank God Almighty, whose blessings were always with us and helped us to complete this project work successfully.</p>
+            <p>We acknowledge our deepest gratitude to our Principal, <strong>Dr. Reji Mathew, MA, MPhil, PhD</strong>, for permitting us to do this project.</p>
+            <p>We express our sincere and profound thanks to our Head of the Department of Computer Science, <strong>Mr. Prakash Joseph, MCA</strong>, for giving us an opportunity to do this project.</p>
+            <p>We express our greatest gratitude to our guide, <strong>Mrs. Rekha Claris Joseph, MCA</strong>, Assistant professor, Mar Augusthinose College, Ramapuram for her valuable guidance and encouragement for completing this project.</p>
+            <p>Words are boundless to express our gratitude to all the faculty and members of the Computer Science Department for their timely help and support.</p>
+            <p>We wish to extend our gratitude to management and staff of Mar Augusthinose College, Ramapuram, for their valuable support to carry out this project work.</p>
+            <p>Finally, We express our deep appreciation to all our friends and family members for the moral support and encouragement they have given to complete this project successfully.</p>
+            <div class="mt-24 text-right">
+                <p>Alwin Denny</p>
+                <p>Alwin Jojy</p>
+                <p>Albert Jose</p>
+            </div>
+            <div class="page-footer"></div>
+        </div>
+        
+        <div class="page">
+            <h2 class="text-center border-none">ABSTRACT</h2>
+            <p class="mt-8">The Student Leave Management System is a comprehensive web application designed to digitize and streamline the process of managing student leave within an academic institution. Traditional paper-based and email systems for leave applications are often inefficient, prone to errors, and difficult to track. This project addresses these challenges by providing a centralized, role-based platform for students, teachers, and administrators.</p>
+            <p>The system features three distinct user modules. Students can submit leave requests through an intuitive dashboard and view the status history of their applications. Class teachers are provided with a dedicated portal to review, approve, or reject leave requests for their assigned students, complete with the ability to add comments. The administrative dashboard serves as the central control panel, allowing staff to manage all users (students, teachers), academic structures (degrees, departments, programs, classes), and to perform bulk user creation via a CSV import feature.</p>
+            <p>Built on a LAMP stack (PHP and MySQL) with a modern frontend (HTML, Tailwind CSS, JavaScript), the application employs a robust, normalized database schema that ensures data integrity and scalability. By automating the leave management workflow, the system enhances efficiency, improves communication between students and faculty, and provides a reliable, auditable record of all leave-related activities within the institution.</p>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page toc">
+            <h2 class="text-center border-none">CONTENTS</h2>
+            <div class="mt-8 text-lg space-y-3">
+                <div class="toc-entry"><span><b>1. Introduction</b></span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>1.1 General Introduction</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>1.2 Synopsis</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry"><span><b>2. System Study</b></span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>2.1 Existing System and Disadvantages</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>2.2 Proposed System and Advantages</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry"><span><b>3. System Analysis</b></span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>3.1 Feasibility Study</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>3.2 Requirement Specification</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>3.3 Hardware and Software Specification</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>3.4 Introduction to Frontend and Backend</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>3.5 Stakeholders in this Project</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry"><span><b>4. System Design</b></span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>4.1 System Architecture</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>4.2 Site-Map Diagram</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>4.3 Input and Output Design</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>4.4 Database Design</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>4.5 Tables</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>4.6 Data Flow Diagram</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>4.7 Entity-Relationship (ER) Diagram</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry"><span><b>5. Core Features and Modules</b></span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>5.1 Admin Module</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>5.2 Teacher Module</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>5.3 Student Module</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry"><span><b>6. System Testing</b></span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>6.1 Testing Procedures</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>6.2 Testing Methodologies</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry"><span><b>7. Implementation and Maintenance</b></span><span class="dots"></span><span></span></div>
+                <div class="toc-entry"><span><b>8. Future Scope of the Project</b></span><span class="dots"></span><span></span></div>
+                <div class="toc-entry"><span><b>9. Conclusion</b></span><span class="dots"></span><span></span></div>
+                <div class="toc-entry"><span><b>10. Bibliography</b></span><span class="dots"></span><span></span></div>
+                <div class="toc-entry"><span><b>11. Appendix</b></span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>11.1 Appendix A: Database Schema (SQL)</span><span class="dots"></span><span></span></div>
+                <div class="toc-entry ml-6"><span>11.2 Appendix B: Application Screenshots</span><span class="dots"></span><span></span></div>
+            </div>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h2>1. Introduction</h2>
+            <h3>1.1 General Introduction</h3>
+            <p>In most educational institutions, the process of managing student leave is a manual and often cumbersome task. It typically involves paper forms, in-person submissions, and manual record-keeping, which can lead to delays, lost records, and a lack of transparency for both students and faculty. The Student Leave Management System is a web application designed to address these inefficiencies by creating a centralized digital platform for the entire leave application and approval workflow.</p>
+            <p>This project replaces traditional systems with a robust, scalable, and user-friendly solution. By providing distinct roles and dashboards for administrators, teachers, and students, the application ensures that each user has access only to the information and functionalities relevant to them. This enhances security, simplifies the user experience, and improves communication between all parties involved.</p>
+            <h3>1.2 Synopsis</h3>
+            <p>This report documents the development of the Student Leave Management System, a web-based platform designed to automate leave requests in an academic setting. The report begins with a system study, analyzing the drawbacks of traditional manual systems and outlining the advantages of our proposed digital solution. It then details the system analysis, including a feasibility study and the functional and non-functional requirements that guided the project's development. The system design section provides an in-depth look at the application's architecture and its robust, normalized database schema, complete with an Entity-Relationship Diagram. The report concludes with a detailed breakdown of the core features available to each user role (Admin, Teacher, and Student), a summary of the project's success, and a look at potential future enhancements.</p>
+            <div class="page-footer"></div>
+        </div>
+        
+        <div class="page">
+            <h2>2. System Study</h2>
+            <h3>2.1 Existing System & Disadvantages</h3>
+            <p>The existing systems for leave management in many colleges are predominantly manual. This process typically involves a student filling out a physical leave application form, getting it signed by a parent or guardian, and submitting it to their class teacher or department head. The teacher then manually tracks these requests, often in a physical register. This approach suffers from several significant disadvantages:</p>
+            <ul>
+                <li><strong>Inefficiency and Delays:</strong> The process is slow and requires physical presence, which can be inconvenient for students and faculty, especially in cases of urgent or unforeseen leave.</li>
+                <li><strong>Lack of Transparency:</strong> Students often have no clear way to track the status of their application once it is submitted, leading to uncertainty.</li>
+                <li><strong>Risk of Human Error:</strong> Manual data entry and tracking can lead to errors, such as misplacing forms, illegible handwriting, or incorrectly recording leave dates.</li>
+                <li><strong>Difficult Reporting:</strong> Generating reports on student attendance or leave patterns for administrative purposes is a time-consuming manual task that involves collating data from multiple sources.</li>
+                 <li><strong>Data Accessibility:</strong> Records are stored in physical files or registers, making them difficult to access quickly or analyze for trends.</li>
+            </ul>
+            <h3>2.2 Proposed System & Advantages</h3>
+            <p>The proposed Student Leave Management System is a web-based application that automates and centralizes the entire process. It provides a secure, role-based platform where students can apply for leave online, teachers can review and act on these requests from their dashboard, and administrators can manage all underlying data. The key advantages of the proposed system include:</p>
+            <ul>
+                <li><strong>Efficiency:</strong> The digital workflow significantly speeds up the application and approval process, reducing paperwork and manual effort.</li>
+                <li><strong>Transparency:</strong> Students can view the real-time status of their leave requests (Pending, Approved, Rejected) at any time from their personal dashboard.</li>
+                <li><strong>Accuracy:</strong> By digitizing records, the system minimizes the risk of human error and data loss, ensuring all leave information is stored securely and consistently.</li>
+                <li><strong>Accessibility:</strong> Users can access the system from anywhere with an internet connection, providing greater flexibility for submitting and managing requests.</li>
+                <li><strong>Centralized Data:</strong> All leave data is stored in a central database, making it easy for administrators to generate reports and analyze attendance trends.</li>
+            </ul>
+            <div class="page-footer"></div>
+        </div>
+        
+        <div class="page">
+            <h2>3. System Analysis</h2>
+            <h3>3.1 Feasibility Study</h3>
+            <p>A feasibility study was conducted to evaluate the viability of the project from technical, economic, and operational perspectives.</p>
+            <ul>
+                <li><strong>Technical Feasibility:</strong> The project is technically feasible as it is built using the widely supported and well-documented LAMP stack (PHP for server-side logic, MySQL for the database). The required hardware for hosting is standard, and the technologies for the frontend (HTML, CSS, JavaScript) are universally supported by modern web browsers.</li>
+                <li><strong>Economic Feasibility:</strong> The project is economically viable due to the use of open-source technologies, which eliminates software licensing costs. The primary expenses are web hosting and domain registration, which are minimal and manageable for an educational institution.</li>
+                <li><strong>Operational Feasibility:</strong> The system is designed to be intuitive and user-friendly, requiring minimal training for students, teachers, and administrators. It directly improves and digitizes the existing workflow, ensuring high user adoption and a smooth transition from the manual system.</li>
+            </ul>
+            <h3>3.2 Requirement Specification</h3>
+            <p>The system is built on a set of functional and non-functional requirements to ensure it meets the needs of its users.</p>
+            <h4>Functional Requirements:</h4>
+            <ul>
+                <li>User registration and secure login for three distinct roles: Admin, Teacher, and Student.</li>
+                <li>Admins must be able to manage users, classes, departments, and academic degrees.</li>
+                <li>Admins must be able to link degrees to departments via a "Programs" bridge table.</li>
+                <li>Admins must be able to perform bulk user creation via CSV import.</li>
+                <li>Teachers must be able to view and manage leave requests for their assigned class.</li>
+                <li>Students must be able to submit leave requests and view their history.</li>
+            </ul>
+            <h4>Non-Functional Requirements:</h4>
+            <ul>
+                <li><strong>Security:</strong> All passwords must be stored using strong hashing algorithms. User sessions must be managed securely to prevent unauthorized access.</li>
+                <li><strong>Performance:</strong> The application should be responsive with fast page load times and efficient database queries, even with a large number of users.</li>
+                <li><strong>Usability:</strong> The interface must be clean, intuitive, and easy to navigate for all user roles, with clear feedback for user actions.</li>
+                <li><strong>Scalability:</strong> The database schema and application architecture should be designed to handle future growth in the number of users and records.</li>
+            </ul>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h3>3.3 Hardware and Software Specification</h3>
+            <p>To successfully develop and deploy the Student Leave Management System, the following hardware and software components are required.</p>
+            <h4>Software Specification:</h4>
+            <ul>
+                <li><strong>Server-Side:</strong>
+                    <ul class="ml-4">
+                        <li>Operating System: Windows/Linux (WAMP/LAMP server)</li>
+                        <li>Web Server: Apache</li>
+                        <li>Backend Scripting: PHP (Version 7.4 or higher)</li>
+                        <li>Database: MySQL (Version 5.7 or higher)</li>
+                    </ul>
+                </li>
+                <li><strong>Client-Side:</strong>
+                    <ul class="ml-4">
+                        <li>Web Browser: Google Chrome, Mozilla Firefox, or any modern web browser.</li>
+                    </ul>
+                </li>
+            </ul>
+            <h4>Hardware Specification:</h4>
+            <ul>
+                <li><strong>Development Machine:</strong>
+                    <ul class="ml-4">
+                        <li>Processor: Intel Core i3 or equivalent</li>
+                        <li>RAM: 4 GB</li>
+                        <li>Storage: 10 GB</li>
+                    </ul>
+                </li>
+                <li><strong>Server (Hosting):</strong>
+                    <ul class="ml-4">
+                        <li>Processor: 1 vCore</li>
+                        <li>RAM: 1 GB</li>
+                        <li>Storage: 20 GB SSD</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>3.4 Introduction to Frontend and Backend</h3>
+            <h4>Frontend</h4>
+            <p>The frontend, or client-side, is what the user sees and interacts with in their browser. For this project, it was built using:</p>
+            <ul>
+                <li><strong>HTML:</strong> The standard markup language for creating the structure of web pages.</li>
+                <li><strong>Tailwind CSS:</strong> A utility-first CSS framework for rapidly building modern, responsive user interfaces without writing custom CSS.</li>
+                <li><strong>JavaScript:</strong> Used to create dynamic and interactive user experiences, such as updating tables without page reloads and handling form submissions.</li>
+            </ul>
+            <h4>Backend</h4>
+            <p>The backend, or server-side, is the engine of the application that runs on the server. It handles business logic, database interactions, and user authentication. For this project, it was built using:</p>
+            <ul>
+                <li><strong>PHP:</strong> A popular server-side scripting language used for web development. It processes form data, interacts with the database, and manages user sessions.</li>
+                <li><strong>MySQL:</strong> A robust, open-source relational database management system used to store all application data securely.</li>
+            </ul>
+
+            <h3>3.5 Stakeholders in this Project</h3>
+            <p>The primary stakeholders for this system are:</p>
+            <ul>
+                <li><strong>Students:</strong> The end-users who apply for leave.</li>
+                <li><strong>Teachers / Faculty:</strong> Users who review and approve/reject leave requests.</li>
+                <li><strong>College Administrators:</strong> Users who manage the system's data and user accounts.</li>
+            </ul>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h2>4. System Design</h2>
+            <h3>4.1 System Architecture</h3>
+            <p>The application is built on a standard 3-Tier Client-Server Architecture, which separates the application into logical layers. This separation makes the system more scalable, maintainable, and secure.</p>
+            <ul>
+                <li><strong>Presentation Tier (Frontend):</strong> This is the user interface that runs in the client's web browser. It is built with HTML for structure, Tailwind CSS for modern and responsive styling, and JavaScript for dynamic behavior. This tier is responsible for all user interactions, such as filling out forms and clicking buttons. It communicates with the Logic Tier using asynchronous `fetch` requests (AJAX), which allows for a smooth user experience without requiring the page to reload for every action.</li>
+                <li><strong>Logic Tier (Backend):</strong> This tier runs on the web server and acts as the "brain" of the application. It is built with PHP. Its responsibilities include processing all incoming requests from the frontend, handling business logic (e.g., checking if a user has permission to approve a leave), validating data, managing user sessions for security, and communicating with the Data Tier.</li>
+                <li><strong>Data Tier (Database):</strong> This tier consists of a MySQL database server. Its sole purpose is to store, retrieve, and manage all the application's data. This includes user credentials, academic structures (classes, departments), and all leave request records. The database is kept separate from the logic tier to enhance security and performance.</li>
+            </ul>
+            <div class="page-footer"></div>
+        </div>
+        
+        <div class="page">
+            <h3>4.2 Site-Map Diagram</h3>
+            <p>A site-map provides a visual overview of the application's structure and user flow. The system is divided into a public-facing login page and three distinct, role-based dashboard areas.</p>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph TD
+    A["index.php (Login Page)"] --> B{Authentication};
+    B -- "Role: Student" --> C[Student Dashboard];
+    B -- "Role: Teacher" --> D[Teacher Dashboard];
+    B -- "Role: Admin" --> E[Admin Dashboard];
+    
+    subgraph "Authenticated Area"
+        C & D & E --> F[profile.php];
+        C & D & E --> G{auth/logout.php};
+    end
+    
+    G --> A;
+                </div>
+            </div>
+            
+            <h3>4.3 Input and Output Design</h3>
+            <p><strong>Input Design:</strong> Input design focuses on creating user-friendly and efficient data entry forms. Key input forms in this system include the login form, the student leave application form, and the various creation/edit forms in the admin dashboard. All forms are designed with clear labels, appropriate HTML5 input types (e.g., `date`, `email`) for better user experience on mobile devices, and both client-side and server-side validation to ensure data integrity.</p>
+            <p><strong>Output Design:</strong> Output design is concerned with presenting information to the user in a clear and effective manner. This includes the dynamic tables on all dashboards that display leave history, user lists, and class lists. Data is fetched asynchronously to provide a fast, responsive interface. Key information, such as leave status, is color-coded (e.g., yellow for "pending," green for "approved," red for "rejected") for quick visual identification and improved usability.</p>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h3>4.4 Database Design</h3>
+            <p>The foundation of the application is its normalized relational database schema, designed to ensure data integrity, minimize redundancy, and provide a scalable structure for future growth.</p>
+            
+            <h3>4.5 Tables</h3>
+            <p>The database schema is composed of several key tables that are linked together to ensure data integrity and avoid redundancy.</p>
+            <ul>
+                <li><strong>users:</strong> This is the central table for authentication. It stores the id, name, email, password_hash, and role (admin, teacher, student). Every person who logs in has an entry here.</li>
+                <li><strong>degrees:</strong> Stores the main academic degree names (e.g., "BCA", "BSc Physics", "B.Com").</li>
+                <li><strong>departments:</strong> Stores a simple list of academic departments (e.g., "Computer Science", "Physics", "English").</li>
+                <li><strong>programs:</strong> This table is a <strong>bridge</strong> that links a Degree to a Department. This allows a degree like "BCA" to be associated with multiple departments (e.g., Computer Science, Mathematics), enabling teachers from those departments to see relevant student data.</li>
+                <li><strong>classes:</strong> This table represents a specific group of students (e.g., "1st Year - A"). It links directly to a <strong>degree_id</strong> and assigns a class teacher via a <strong>teacher_id</strong>.</li>
+                <li><strong>students:</strong> This table links a user_id to a class_id. This connects a student's login account to their specific classroom.</li>
+                <li><strong>teachers:</strong> This table links a user_id to a department_id. This connects a teacher's login account to their home department.</li>
+                <li><strong>leave_requests:</strong> This is the main transactional table. It stores the student_id, class_id, from_date, to_date, reason, and the current status (pending, approved, rejected).</li>
+            </ul>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h3>4.6 Data Flow Diagram (DFD)</h3>
+            <p>The DFD illustrates how data moves through the system. The diagrams below show the flow for the main leave request process and for the administrative tasks.</p>
+            
+            <h4>DFD for Leave Request Process</h4>
+            <div class="diagram-container">
+                <div class="mermaid">
+graph TD
+    subgraph "Leave Management System"
+        P1(1.0 Submit Leave Request);
+        P2(2.0 Review Leave Request);
+        DS1[(Leave Requests Data)];
+    end
+    E1[Student] -- Leave Details --> P1;
+    P1 -- New Leave Data --> DS1;
+    DS1 -- Pending Request --> P2;
+    E2[Teacher] -- Decision --> P2;
+    P2 -- Updated Status --> DS1;
+    DS1 -- Status Update --> E1;
+                </div>
+            </div>
+
+            <h4>DFD for Admin Management Tasks</h4>
+             <div class="diagram-container">
+                <div class="mermaid">
+graph TD
+    E1[Admin] --> P1(Manage Users);
+    P1 -->|Create/Update/Delete| DS1[(Users Table)];
+    P1 -->|CSV Data| DS1;
+    
+    E1 --> P2(Manage Classes);
+    P2 -->|Create/Update/Delete| DS2[(Classes Table)];
+
+    E1 --> P3(Manage Degrees/Depts);
+    P3 -->|Create/Update/Delete| DS3[(Degrees Table)];
+    P3 -->|Create/Update/Delete| DS4[(Depts Table)];
+                </div>
+            </div>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h3>4.7 Entity-Relationship (ER) Diagram</h3>
+            <p>The following diagram provides a detailed technical illustration of the database schema, including all tables, columns, primary keys (PK), foreign keys (FK), and the relationships between them.</p>
+            <div class="diagram-container">
+                <div class="mermaid">
+erDiagram
+    users {
+        int id [PK]
+        varchar name
+        varchar email [UK]
+        varchar password_hash
+        enum role "admin, teacher, student"
+    }
+    degrees {
+        int id [PK]
+        varchar name
+        varchar abbreviation
+        enum level "UG, PG"
+    }
+    departments {
+        int id [PK]
+        varchar name [UK]
+        varchar abbreviation
+    }
+    programs {
+        int id [PK]
+        int degree_id [FK]
+        int department_id [FK]
+    }
+    classes {
+        int id [PK]
+        int degree_id [FK]
+        varchar name "e.g., '1st Year - A'"
+        int teacher_id [FK, UK] "Class Teacher"
+    }
+    teachers {
+        int user_id [PK, FK]
+        int department_id [FK]
+    }
+    students {
+        int user_id [PK, FK]
+        int class_id [FK]
+    }
+    leave_requests {
+        int id [PK]
+        int student_id [FK]
+        int class_id [FK]
+        date from_date
+        date to_date
+        enum status "pending, approved, rejected"
+        int reviewed_by [FK]
+    }
+
+    users ||--o{ teachers : "is"
+    users ||--o{ students : "is"
+    users |o--o{ classes : "assigned as"
+    users |o--o{ leave_requests : "reviews"
+    
+    departments ||--o{ teachers : "belongs to"
+    departments ||--|{ programs : "links to"
+    
+    degrees ||--|{ programs : "links to"
+    degrees ||--o{ classes : "belongs to"
+    
+    classes ||--o{ students : "contains"
+    classes |o--o{ leave_requests : "has"
+
+    students ||--o{ leave_requests : "submits"
+                </div>
+            </div>
+            <div class="page-footer"></div>
+        </div>
+        
+        <div class="page">
+            <h2>5. Core Features and Modules</h2>
+            <h3>5.1 Admin Module</h3>
+            <ul>
+                <li><strong>Secure Dashboard:</strong> Central hub for all administrative tasks.</li>
+                <li><strong>User Management:</strong> Create, view, edit, and delete users (students, teachers, admins).</li>
+                <li><strong>Bulk User Import:</strong> Create multiple users at once by uploading a CSV file.</li>
+                <li><strong>Degree Management:</strong> Manage academic degrees (e.g., "BCA", "BSc Physics").</li>
+                <li><strong>Department Management:</strong> Manage academic departments (e.g., "Computer Science").</li>
+                <li><strong>Program Management:</strong> Create "Programs" that link Degrees to Departments, enabling cross-departmental visibility.</li>
+                <li><strong>Class Management:</strong> Create specific classes by combining a <strong>Degree</strong>, a Year, and a Division, and assign a class teacher.</li>
+            </ul>
+            <h3>5.2 Teacher Module</h3>
+            <ul>
+                <li><strong>Role-Specific Dashboard:</strong> Displays leave requests only for the class the teacher is assigned to.</li>
+                <li><strong>Leave Request Management:</strong> View pending requests, approve or reject them, and add review comments.</li>
+                <li><strong>Leave History:</strong> View a history of all previously reviewed requests.</li>
+                <li><strong>Today's Absences:</strong> A filterable view to see all students on approved leave for the current day. Teachers can filter this list by <strong>Degree</strong> and Class.</li>
+            </ul>
+            <h3>5.3 Student Module</h3>
+            <ul>
+                <li><strong>Personalized Dashboard:</strong> Welcomes the student and displays their class name.</li>
+                <li><strong>Leave Application Form:</strong> Apply for single or multi-day leave with validation to prevent past-date submissions.</li>
+                <li><strong>Leave History:</strong> View all submitted leave requests, their status, and any teacher comments.</li>
+            </ul>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h2>6. System Testing</h2>
+            <h3>6.1 Testing Procedures</h3>
+            <p>Testing was conducted to ensure all modules of the system work as intended and that the data flow between them is correct. We created test cases for all major functions, such as user login, leave submission, and request approval.</p>
+            <h3>6.2 Testing Methodologies</h3>
+            <ul>
+                <li><strong>Unit Testing:</strong> We tested individual functions in isolation.
+                    <ul class="ml-4">
+                        <li><strong>Example:</strong> Testing the `checkSession('admin')` function to ensure it correctly redirects a user who is not an admin.</li>
+                        <li><strong>Example:</strong> Testing the backend `account.php` script to ensure the 'create' action correctly inserts a new user into the `users` table.</li>
+                    </ul>
+                </li>
+                <li><strong>Integration Testing:</strong> We tested how different modules work together.
+                    <ul class="ml-4">
+                        <li><strong>Example:</strong> We tested the full login process: The `index.php` form (Frontend) submitting data to `login.php` (Backend), which checks the `users` table (Database) and redirects to the correct dashboard.</li>
+                        <li><strong>Example:</strong> We tested the leave submission: The student dashboard's JavaScript `fetch()` call successfully sent data to `submit-leave.php`, which then created a new row in the `leave_requests` table.</li>
+                    </ul>
+                </li>
+                <li><strong>User Acceptance Testing (UAT):</strong> We performed real-world scenarios as each user.
+                    <ul class="ml-4">
+                        <li><strong>Scenario 1:</strong> A test 'student' logs in, submits a leave request, and logs out.</li>
+                        <li><strong>Scenario 2:</strong> The test 'teacher' for that student's class logs in, sees the "Pending" request, adds a comment, and clicks "Approve."</li>
+                        <li><strong>Scenario 3:</strong> The test 'student' logs back in and confirms their dashboard now shows the status as "Approved" along with the teacher's comment.</li>
+                    </ul>
+                </li>
+                <li><strong>Security Testing:</strong>
+                    <ul class="ml-4">
+                        <li><strong>Cross-Site Scripting (XSS):</strong> We attempted to submit forms (e.g., leave reason, user name) with JavaScript payloads like <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>. The system correctly handled this by rendering the data as plain text, proving that the use of <code>.textContent</code> was successful.</li>
+                        <li><strong>SQL Injection:</strong> We tested login and search forms with SQL payloads like <code>' OR '1'='1'</code>. The application correctly rejected these inputs, proving that the use of prepared statements was successful.</li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h2>7. Implementation and Maintenance</h2>
+            <p><strong>Implementation:</strong> The system is designed to be deployed on a standard LAMP (Linux, Apache, MySQL, PHP) or WAMP (Windows, Apache, MySQL, PHP) server. Deployment involves:</p>
+            <ol>
+                <li>Setting up the web server and PHP environment.</li>
+                <li>Creating the `leave_system` database and importing the provided SQL schema.</li>
+                <li>Configuring the database connection details in `config/db.php`.</li>
+                <li>Uploading the project files to the server's web root (e.g., `htdocs` or `www`).</li>
+            </ol>
+            <p><strong>Maintenance:</strong> Ongoing maintenance would include regular database backups, monitoring server performance, and applying security updates to the server software and PHP. Future feature updates would be managed through a version control system like Git.</p>
+            <ul>
+                <li><strong>Corrective Maintenance:</strong> Fixing bugs that are discovered by users, such as a validation error or a broken link.</li>
+                <li><strong>Adaptive Maintenance:</strong> Updating the system to work with new technology, such as upgrading to a new version of PHP or MySQL.</li>
+                <li><strong>Preventive Maintenance:</strong> Performing regular database backups and security checks to prevent data loss and unauthorized access.</li>
+            </ul>
+            <div class="page-footer"></div>
+        </div>
+        
+        <div class="page">
+            <h2>8. Future Scope of the Project</h2>
+            <p>While the current system is fully functional, there are several avenues for future development:</p>
+            <ul>
+                <li><strong>Advanced Reporting:</strong> Implement a dedicated reporting module for admins to generate graphical reports on leave trends and student attendance percentages.</li>
+                <li><strong>Mobile Application:</strong> Develop a native mobile application for Android and iOS to provide on-the-go access.</li>
+                <li><strong>Email/SMS Notifications:</strong> Integrate a notification system to automatically alert students of their leave status and teachers of new pending requests.</li>
+                <li><strong>Password Management:</strong> Implement the `profile.php` page to allow users to securely change their password and add a "Forgot Password" feature on the login page.</li>
+                <li><strong>CSRF Protection:</strong> Implement anti-CSRF tokens on all forms to prevent Cross-Site Request Forgery attacks.</li>
+            </ul>
+
+            <h2>9. Conclusion</h2>
+            <p>The Student Leave Management System successfully meets its primary objectives. It provides a secure, role-based system that significantly improves the efficiency and transparency of the leave management process. The project demonstrates a strong understanding of full-stack development, from a well-designed relational database to a dynamic, user-friendly frontend. The architecture is scalable and ready for future enhancements. The implementation of key business rules, such as preventing a teacher from being assigned to multiple classes, ensures data integrity. The system stands as a complete and functional solution for a college environment, successfully replacing inefficient manual processes.</p>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h2>10. Bibliography</h2>
+            <p><strong>Text Reference:</strong></p>
+            <ul>
+                <li>Nixon, Robin. "Learning PHP, MySQL & JavaScript: With jQuery, CSS & HTML5". 5th ed., O'Reilly Media, 2018.</li>
+                <li>Duckett, Jon. "HTML & CSS: Design and Build Websites". Wiley, 2011.</li>
+            </ul>
+            <p><strong>Online Resources:</strong></p>
+            <ul>
+                <li>PHP Manual: https://www.php.net/manual/</li>
+                <li>MySQL 8.0 Reference Manual: https://dev.mysql.com/doc/refman/8.0/en/</li>
+                <li>MDN Web Docs: https://developer.mozilla.org/en-US/</li>
+                <li>Tailwind CSS Documentation: https://tailwindcss.com/docs</li>
+            </ul>
+            <div class="page-footer"></div>
+        </div>
+        
+        <div class="page">
+            <h2>11. Appendix</h2>
+            <h3>Appendix A: Database Schema (SQL)</h3>
+            <p>This is the complete SQL script used to create the <code>leave_system</code> database, all its tables, and the default seed data.</p>
+            <pre><code>
+CREATE DATABASE IF NOT EXISTS leave_system CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE leave_system;
+
+-- =================================================================
+-- CORE ACADEMIC STRUCTURE
+-- =================================================================
+
+-- Stores degree levels (e.g., Bachelor of Computer Applications)
+CREATE TABLE degrees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    abbreviation VARCHAR(20) NOT NULL,
+    level ENUM('UG', 'PG') NOT NULL
+) ENGINE=InnoDB;
+
+-- Stores departments, which also function as "majors" or specializations
+CREATE TABLE departments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(120) NOT NULL UNIQUE,
+    abbreviation VARCHAR(20) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- Links a degree and a department to create a specific, unique academic program
+CREATE TABLE programs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    degree_id INT NOT NULL,
+    department_id INT NOT NULL,
+    FOREIGN KEY (degree_id) REFERENCES degrees(id) ON DELETE CASCADE,
+    FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE,
+    UNIQUE KEY (degree_id, department_id)
+) ENGINE=InnoDB;
+
+-- =================================================================
+-- USER AND ROLE STRUCTURE
+-- =================================================================
+
+-- Stores all user accounts for the system
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('admin','teacher','student') NOT NULL,
+    must_change_password TINYINT(1) DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE INDEX idx_role ON users(role);
+
+-- Represents a specific class instance (e.g., 1st Year BCA - Division A)
+CREATE TABLE classes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    degree_id INT NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    teacher_id INT NULL DEFAULT NULL,
+    FOREIGN KEY (degree_id) REFERENCES degrees(id) ON DELETE RESTRICT,
+    FOREIGN KEY (teacher_id) REFERENCES users(id) ON DELETE SET NULL,
+    UNIQUE KEY uc_teacher_id (teacher_id)
+) ENGINE=InnoDB;
+
+-- Links a user with the 'teacher' role to a department
+CREATE TABLE teachers (
+    user_id INT PRIMARY KEY,
+    department_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- Links a user with the 'student' role to a specific class
+CREATE TABLE students (
+    user_id INT PRIMARY KEY,
+    class_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- =================================================================
+-- APPLICATION LOGIC
+-- =================================================================
+
+-- Stores all leave requests submitted by students
+CREATE TABLE leave_requests (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    class_id INT,
+    from_date DATE NOT NULL,
+    to_date DATE NOT NULL,
+    reason TEXT,
+    status ENUM('pending','approved','rejected') DEFAULT 'pending',
+    reviewed_by INT DEFAULT NULL,
+    review_comment TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (student_id) REFERENCES students(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE SET NULL,
+    FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+CREATE INDEX idx_status ON leave_requests(status);
+CREATE INDEX idx_created_at ON leave_requests(created_at);
+
+-- =================================================================
+-- DEFAULT SEED DATA
+-- =================================================================
+
+-- 1. Insert Default Admin (password: password123)
+INSERT INTO users (id, name, email, password_hash, role, must_change_password) 
+VALUES (
+    1, 
+    'Admin', 
+    'admin@example.com', 
+    '$2y$10$inNqh6aT03mh59YjF1tQmuQM62kY9phnzWJdUNE7C0hk3uCOyz2XK', 
+    'admin', 
+    0
+);
+
+-- 2. Insert Default Degrees
+INSERT INTO degrees (id, name, abbreviation, level) VALUES
+(1, 'Bachelor of Computer Applications', 'BCA', 'UG'),
+(2, 'Bachelor of Science', 'BSc', 'UG'),
+(3, 'Master of Computer Applications', 'MCA', 'PG'),
+(4, 'Bachelor of Commerce', 'B.Com', 'UG');
+
+-- 3. Insert Default Departments
+INSERT INTO departments (id, name, abbreviation) VALUES
+(1, 'Computer Science', 'CS'),
+(2, 'Physics', 'PHY'),
+(3, 'Mathematics', 'MATH'),
+(4, 'English', 'ENG'),
+(5, 'Commerce', 'COM');
+
+-- 4. Insert Default Programs (Linking Degrees to Departments)
+INSERT INTO programs (degree_id, department_id) VALUES
+(1, 1), (1, 3), (1, 4), -- BCA -> CS, Math, English
+(2, 2), (2, 3),         -- BSc -> Physics, Math
+(3, 1),                 -- MCA -> CS
+(4, 5), (4, 4);         -- B.Com -> Commerce, English
+
+-- 5. Create a default Teacher user (password: password123)
+INSERT INTO users (id, name, email, password_hash, role, must_change_password) 
+VALUES (
+    2, 
+    'Prof. Priya Sharma', 
+    'priya@teacher.com', 
+    '$2y$10$inNqh6aT03mh59YjF1tQmuQM62kY9phnzWJdUNE7C0hk3uCOyz2XK', 
+    'teacher', 
+    1
+);
+INSERT INTO teachers (user_id, department_id) VALUES (2, NULL);
+
+-- 6. Create default classes for each Degree, with no teacher
+INSERT INTO classes (id, degree_id, name, teacher_id) 
+VALUES 
+    (1, 1, '1st Year - A', NULL), -- Class for BCA (Degree 1)
+    (2, 2, '1st Year - A', NULL), -- Class for BSc (Degree 2)
+    (3, 3, '1st Year - A', NULL), -- Class for MCA (Degree 3)
+    (4, 4, '1st Year - A', NULL); -- Class for B.Com (Degree 4)
+            </code></pre>
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <h3>Appendix B: Application Screenshots</h3>
+
+            <p><strong>Figure 1: Login Page (public/index.php)</strong></p>
+            <img src="https://i.imgur.com/8FkP4r8.png" alt="Login Page Screenshot" class="screenshot">
+            <p class="text-center text-sm mt-2">The main login portal for all user roles.</p>
+
+            <p class="mt-8"><strong>Figure 2: Admin Dashboard (public/admin/dashboard.php)</strong></p>
+            <img src="https://i.imgur.com/GgT7S7b.png" alt="Admin Dashboard Screenshot" class="screenshot">
+            <p class="text-center text-sm mt-2">The admin panel for managing users, classes, and bulk imports.</p>
+
+            <div class="page-footer"></div>
+        </div>
+
+        <div class="page">
+            <p><strong>Figure 3: Teacher Dashboard (public/teacher/dashboard.php)</strong></p>
+            <img src="https://i.imgur.com/P4WfFqP.png" alt="Teacher Dashboard Screenshot" class="screenshot">
+            <p class="text-center text-sm mt-2">The teacher's view for approving or rejecting pending leave requests.</p>
+
+            <p class="mt-8"><strong>Figure 4: Student Dashboard (public/student/dashboard.php)</strong></p>
+            <img src="https://i.imgur.com/T0b4D3D.png" alt="Student Dashboard Screenshot" class="screenshot">
+            <p class="text-center text-sm mt-2">The student's portal for submitting new leave requests and viewing history.</p>
+            <div class="page-footer"></div>
+        </div>
+        
+        <div class="page">
+            <p><strong>Figure 5: Profile Page (public/profile.php)</strong></p>
+            <img src="httpsNextPage.png" alt="Profile Page Screenshot" class="screenshot">
+            <p class="text-center text-sm mt-2">The user profile page for changing passwords.</p>
+            <div class="page-footer"></div>
+        </div>
+
+    </div>
+
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.js';
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</body>
+</html>

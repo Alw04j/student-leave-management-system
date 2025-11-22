@@ -1,0 +1,7 @@
+name,email,role,class_id,department_id
+Arun Kumar,arun@student.com,student,1,
+Bhavana S,bhavana@student.com,student,1,
+Chandra Bose,chandra@student.com,student,2,
+Divya Menon,divya@student.com,student,4,
+Sam Wilson,sam@admin.com,admin,,
+Rajesh Singh,rajesh@teacher.com,teacher,,2
